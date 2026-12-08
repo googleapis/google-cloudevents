@@ -47,6 +47,16 @@ option (google.events.cloud_event_extension_attribute) = {
   description: "The full resource name of the attached GKE cluster."
   camel_case_name: "gkeCluster"
 };
+option (google.events.cloud_event_extension_attribute) = {
+  name: "kubernetesattachmentid"
+  description: "The resource ID of the KubernetesAttachment."
+  camel_case_name: "kubernetesAttachmentId"
+};
+option (google.events.cloud_event_extension_attribute) = {
+  name: "executiontargetid"
+  description: "The resource ID of the ExecutionTarget."
+  camel_case_name: "executionTargetId"
+};
 
 // The CloudEvent raised when an Attachment state changes.
 message AttachmentEvent {
@@ -84,4 +94,29 @@ message KubernetesJobEvent {
 
   // The data associated with the event.
   KubernetesJobEventPayload data = 1;
+}
+
+// The CloudEvent raised when a KubernetesAttachment state changes.
+message KubernetesAttachmentEvent {
+  option (google.events.cloud_event_type) =
+      "google.cloud.dataproc.kubernetesAttachment.v1.stateChanged";
+  option (google.events.cloud_event_extension_name) = "kubernetesattachmentid";
+  option (google.events.cloud_event_extension_name) = "gkecluster";
+  option (google.events.cloud_event_extension_name) = "state";
+
+  // The data associated with the event.
+  KubernetesAttachmentEventPayload data = 1;
+}
+
+// The CloudEvent raised when an ExecutionTarget state changes.
+message ExecutionTargetEvent {
+  option (google.events.cloud_event_type) =
+      "google.cloud.dataproc.executionTarget.v1.stateChanged";
+  option (google.events.cloud_event_extension_name) = "kubernetesattachmentid";
+  option (google.events.cloud_event_extension_name) = "executiontargetid";
+  option (google.events.cloud_event_extension_name) = "gkecluster";
+  option (google.events.cloud_event_extension_name) = "state";
+
+  // The data associated with the event.
+  ExecutionTargetEventPayload data = 1;
 }
