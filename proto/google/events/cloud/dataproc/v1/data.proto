@@ -111,6 +111,65 @@ message KubernetesJob {
   google.protobuf.Timestamp update_time = 7;
 }
 
+// Message describing a KubernetesAttachment object.
+message KubernetesAttachment {
+  // The resource name of the KubernetesAttachment, in the format:
+  // `projects/{project}/locations/{location}/kubernetesAttachments/{kubernetes_attachment}`
+  string name = 1;
+
+  // The unique identifier for the KubernetesAttachment.
+  string uid = 2;
+
+  // The time when the KubernetesAttachment was created.
+  google.protobuf.Timestamp create_time = 3;
+
+  // The time when the KubernetesAttachment was last updated.
+  google.protobuf.Timestamp update_time = 4;
+
+  // Labels as key value pairs.
+  map<string, string> labels = 5;
+
+  // The GKE cluster resource name.
+  // Format: `projects/{project}/locations/{location}/clusters/{cluster}`
+  string gke_cluster = 6;
+
+  // The current state of the KubernetesAttachment.
+  // Example values: CREATING, ACTIVE, UPDATING, DELETING, FAILED.
+  string state = 7;
+
+  // Error details if the KubernetesAttachment is in a FAILED state.
+  google.rpc.Status error_details = 8;
+}
+
+// Message describing an ExecutionTarget object.
+message ExecutionTarget {
+  // The resource name of the ExecutionTarget, in the format:
+  // `projects/{project}/locations/{location}/kubernetesAttachments/{kubernetes_attachment}/executionTargets/{execution_target}`
+  string name = 1;
+
+  // The unique identifier for the ExecutionTarget.
+  string uid = 2;
+
+  // The time when the ExecutionTarget was created.
+  google.protobuf.Timestamp create_time = 3;
+
+  // The time when the ExecutionTarget was last updated.
+  google.protobuf.Timestamp update_time = 4;
+
+  // User-provided labels for the ExecutionTarget.
+  map<string, string> labels = 5;
+
+  // Target Kubernetes namespace on the attached GKE cluster.
+  string kubernetes_namespace = 6;
+
+  // Current operational state of the ExecutionTarget.
+  // Example values: CREATING, ACTIVE, UPDATING, DELETING, FAILED.
+  string state = 7;
+
+  // Error details populated if state is FAILED.
+  google.rpc.Status error_details = 8;
+}
+
 // The data within all Dataproc MSG Attachment state changed events.
 message AttachmentEventPayload {
   // The Attachment event payload.
@@ -127,4 +186,16 @@ message VirtualClusterEventPayload {
 message KubernetesJobEventPayload {
   // The KubernetesJob event payload.
   KubernetesJob kubernetes_job = 1;
+}
+
+// The data within all Dataproc KubernetesAttachment state changed events.
+message KubernetesAttachmentEventPayload {
+  // The KubernetesAttachment event payload.
+  KubernetesAttachment kubernetes_attachment = 1;
+}
+
+// The data within all Dataproc ExecutionTarget state changed events.
+message ExecutionTargetEventPayload {
+  // The ExecutionTarget event payload.
+  ExecutionTarget execution_target = 1;
 }
