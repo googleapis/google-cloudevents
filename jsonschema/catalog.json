@@ -303,29 +303,6 @@
       ]
     },
     {
-      "url": "https://googleapis.github.io/google-cloudevents/jsonschema/google/events/cloud/beyondcorp/clientconnectorservices/v1/ClientConnectorServiceEventData.json",
-      "product": "BeyondCorp",
-      "name": "ClientConnectorServiceEventData",
-      "description": "The data within all ClientConnectorService events.",
-      "datatype": "google.events.cloud.beyondcorp.clientconnectorservices.v1.ClientConnectorServiceEventData",
-      "cloudeventTypes": [
-        "google.cloud.beyondcorp.clientconnectorservices.clientConnectorService.v1.created",
-        "google.cloud.beyondcorp.clientconnectorservices.clientConnectorService.v1.updated",
-        "google.cloud.beyondcorp.clientconnectorservices.clientConnectorService.v1.deleted"
-      ]
-    },
-    {
-      "url": "https://googleapis.github.io/google-cloudevents/jsonschema/google/events/cloud/beyondcorp/clientgateways/v1/ClientGatewayEventData.json",
-      "product": "BeyondCorp",
-      "name": "ClientGatewayEventData",
-      "description": "The data within all ClientGateway events.",
-      "datatype": "google.events.cloud.beyondcorp.clientgateways.v1.ClientGatewayEventData",
-      "cloudeventTypes": [
-        "google.cloud.beyondcorp.clientgateways.clientGateway.v1.created",
-        "google.cloud.beyondcorp.clientgateways.clientGateway.v1.deleted"
-      ]
-    },
-    {
       "url": "https://googleapis.github.io/google-cloudevents/jsonschema/google/events/cloud/certificatemanager/v1/CertificateEventData.json",
       "product": "Certificate Manager",
       "name": "CertificateEventData",
@@ -808,6 +785,15 @@
         "google.cloud.functions.function.v2.created",
         "google.cloud.functions.function.v2.updated",
         "google.cloud.functions.function.v2.deleted"
+      ]
+    },
+    {
+      "url": "https://googleapis.github.io/google-cloudevents/jsonschema/google/events/cloud/geminicloudassist/v1/TaskEventData.json",
+      "product": "Gemini Cloud Assist",
+      "name": "TaskEventData",
+      "datatype": "google.events.cloud.geminicloudassist.v1.TaskEventData",
+      "cloudeventTypes": [
+        "google.cloud.geminicloudassist.task.v1.completed"
       ]
     },
     {
