@@ -1,12 +1,3 @@
 {
-  "extends": [
-    "config:base",
-    ":disableDependencyDashboard"
-  ],
-  "pinVersions": false,
-  "rebaseStalePrs": true,
-  "lockFileMaintenance": {
-    "enabled": true,
-    "recreateClosed": true
-  }
+  "enabled": false
 }
