@@ -32,7 +32,7 @@ jobs:
         uses: ./.github/workflows/generate_jsonschema
 
       - name: Create pull request for schema updates
-        uses: googleapis/code-suggester@589b3ac11ac2575fd561afa45034907f301a375b # v4
+        uses: googleapis/code-suggester@c8a43cd63f56d475a4be2d9bc573bebd8fc0079d # v5
         env:
           ACCESS_TOKEN: ${{ secrets.YOSHI_CODE_BOT_TOKEN }} # Provided by GitHub Automation team
         with:
