@@ -64,6 +64,7 @@ chmod +x $PROTOC
 
 # Generate JSON Schemas
 OUT_DIR="jsonschema"
+rm -rf "${OUT_DIR}/google"
 
 ## Get all data.proto files
 DATA_PROTOS=$(find proto/google/events -name "data.proto")
