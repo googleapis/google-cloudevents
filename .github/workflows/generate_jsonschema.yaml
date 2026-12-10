@@ -21,15 +21,18 @@ on:
 jobs:
   generate-schema:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: write
     steps:
       - name: Check out repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Generate the JSON Schema
         uses: ./.github/workflows/generate_jsonschema
 
       - name: Create pull request for schema updates
-        uses: googleapis/code-suggester@v4
+        uses: googleapis/code-suggester@589b3ac11ac2575fd561afa45034907f301a375b # v4
         env:
           ACCESS_TOKEN: ${{ secrets.YOSHI_CODE_BOT_TOKEN }} # Provided by GitHub Automation team
         with:
@@ -53,7 +56,7 @@ jobs:
 
       - name: Notify for failure
         if: ${{ failure() }}
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
             github.rest.issues.create({

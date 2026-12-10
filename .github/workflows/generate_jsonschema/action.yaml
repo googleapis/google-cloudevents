@@ -18,10 +18,10 @@ runs:
   using: "composite"
   steps:
     - name: Setup Node for gen/postgen scripts
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
 
     - name: Setup Go for proto2jsonschema script
-      uses: actions/setup-go@v5
+      uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
       with:
         go-version: "1.14"
 
