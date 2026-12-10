@@ -19,6 +19,7 @@ updates:
   - package-ecosystem: "github-actions"
     directories:
       - "/"
+      # "/" does not scan .github/workflows/ recursively; list nested actions.
       - "/.github/workflows/generate_jsonschema"
     schedule:
       interval: "monthly"
