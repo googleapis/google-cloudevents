@@ -26,13 +26,13 @@ jobs:
       issues: write
     steps:
       - name: Check out repo
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Generate the JSON Schema
         uses: ./.github/workflows/generate_jsonschema
 
       - name: Create pull request for schema updates
-        uses: googleapis/code-suggester@589b3ac11ac2575fd561afa45034907f301a375b # v4
+        uses: googleapis/code-suggester@c8a43cd63f56d475a4be2d9bc573bebd8fc0079d # v5.0.1
         env:
           ACCESS_TOKEN: ${{ secrets.YOSHI_CODE_BOT_TOKEN }} # Provided by GitHub Automation team
         with:
@@ -56,7 +56,7 @@ jobs:
 
       - name: Notify for failure
         if: ${{ failure() }}
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             github.rest.issues.create({
