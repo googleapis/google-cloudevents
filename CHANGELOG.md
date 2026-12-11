@@ -1,5 +1,24 @@
 # Changelog
 
+## [3.0.0](https://github.com/googleapis/google-cloudevents/compare/v2.1.6...v3.0.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* Fix namespace for Ruby and PHP
+
+### Features
+
+* Add dataproc event schema ([5427368](https://github.com/googleapis/google-cloudevents/commit/5427368e99996f3185f45d6eb444f8f7c1cd6e2d))
+* Add KubernetesAttachment and ExecutionTarget event schemas for Dataproc ([1535fe1](https://github.com/googleapis/google-cloudevents/commit/1535fe18f1183701a174debb866596642cd12d93))
+
+
+### Bug Fixes
+
+* Fix namespace for Ruby and PHP ([b2b1516](https://github.com/googleapis/google-cloudevents/commit/b2b1516d342364270974623c60b8fda6a4a58e6c))
+* **jsonschema:** Clean stale schemas before regenerating ([#698](https://github.com/googleapis/google-cloudevents/issues/698)) ([b4d2d2b](https://github.com/googleapis/google-cloudevents/commit/b4d2d2bdfcc84c1a720569b30539016cfbde9817))
+* **jsonschema:** Resolve proto imports in postgen.js ([#707](https://github.com/googleapis/google-cloudevents/issues/707)) ([0b79a22](https://github.com/googleapis/google-cloudevents/commit/0b79a225b16804a40a0ec23ba5de85d8f0bddc4a))
+
 ## [2.1.6](https://github.com/googleapis/google-cloudevents/compare/v2.1.5...v2.1.6) (2023-11-29)
 
 
