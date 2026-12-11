@@ -8,4 +8,4 @@
 | Test Proto Syntax         | test_proto_syntax.yaml        | Validate proto syntax through compliation | Y | PR (proto/* \| third_party/* \| scripts/* \| tools/* \| workflow) |
 | Test JSON Schemas Syntax     | test_jsonschemas.yaml     | Validate JSON Schema format | Y | PR (jsonschema/* \| scripts/* \| tools/* \| workflow) |
 
-*uses a composite action, `.github/workflows/generate_jsonschema/action.yaml`, to setup and run JSON schema generation
+*uses a composite action, `.github/actions/generate_jsonschema/action.yaml`, to setup and run JSON schema generation
