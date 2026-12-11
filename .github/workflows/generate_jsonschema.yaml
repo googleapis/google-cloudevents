@@ -29,7 +29,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Generate the JSON Schema
-        uses: ./.github/workflows/generate_jsonschema
+        uses: ./.github/actions/generate_jsonschema
 
       - name: Create pull request for schema updates
         uses: googleapis/code-suggester@c8a43cd63f56d475a4be2d9bc573bebd8fc0079d # v5.0.1
