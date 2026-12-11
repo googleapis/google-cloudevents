@@ -16,9 +16,13 @@
 
 import path from 'path';
 import fs from 'fs';
+import { createRequire } from 'module';
 import recursive from 'recursive-readdir';
 import protobufjs from 'protobufjs';
 import { flatten } from 'flat'
+
+const require = createRequire(import.meta.url);
+const PROTOBUFJS_ROOT = path.dirname(require.resolve('protobufjs/package.json'));
 
 /**
  * This tool polishes the JSON schemas with a few modifications:
@@ -199,6 +203,23 @@ function getExamples(filepath) {
     .filter((value) => value != null);
 }
 
+const PROTO_ROOT = path.resolve(`${__dirname}/../../proto`);
+const THIRD_PARTY_GOOGLEAPIS = path.resolve(`${__dirname}/../../third_party/googleapis`);
+
+function loadProto(eventPath) {
+  const root = new protobufjs.Root();
+  root.resolvePath = (origin, target) => {
+    for (const includeDir of [PROTO_ROOT, THIRD_PARTY_GOOGLEAPIS, PROTOBUFJS_ROOT]) {
+      const candidate = path.resolve(includeDir, target);
+      if (fs.existsSync(candidate)) {
+        return candidate;
+      }
+    }
+    return protobufjs.util.path.resolve(origin, target);
+  };
+  return root.loadSync(eventPath);
+}
+
 /**
  * Gets the CloudEvent properties from the corresponding `events.proto` file.
  * @param {string} packageName The package name of the CloudEvent.
@@ -210,8 +231,8 @@ function getExamples(filepath) {
 function getCloudEventProperties(packageName, dataName) {
   const packageNameSplit = packageName.split('.');
   const protoPath = packageNameSplit.join('/');
-  const eventPath = path.resolve(`${__dirname}/../../proto/${protoPath}/events.proto`);
-  const proto = protobufjs.loadSync(eventPath);
+  const eventPath = path.resolve(`${PROTO_ROOT}/${protoPath}/events.proto`);
+  const proto = loadProto(eventPath);
   const protoAsJSON = proto.toJSON();
 
   const CLOUD_EVENT_TYPE = '(google.events.cloud_event_type)';
