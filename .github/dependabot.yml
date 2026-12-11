@@ -17,7 +17,9 @@
 version: 2
 updates:
   - package-ecosystem: "github-actions"
-    directory: "/"
+    directories:
+      - "/"
+      - "/.github/actions/*"
     schedule:
       interval: "monthly"
     cooldown:
@@ -33,7 +35,6 @@ updates:
     directories:
       - "/tools/jsonschema-catalog"
       - "/tools/proto2jsonschema"
-      - "/tools/quicktype-wrapper"
       - "/tools/readme-catalog"
     schedule:
       interval: "monthly"
