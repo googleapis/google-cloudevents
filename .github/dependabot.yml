@@ -35,7 +35,6 @@ updates:
     directories:
       - "/tools/jsonschema-catalog"
       - "/tools/proto2jsonschema"
-      - "/tools/quicktype-wrapper"
       - "/tools/readme-catalog"
     schedule:
       interval: "monthly"
